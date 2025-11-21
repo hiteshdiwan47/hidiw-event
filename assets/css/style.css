@@ -1,0 +1,153 @@
+/* RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Poppins", sans-serif;
+}
+
+body {
+    background: #f4f4f4;
+}
+
+/* HEADER */
+.header {
+    width: 100%;
+    background: linear-gradient(90deg, #000000, #061004, #1c1500);
+    color: white;
+    padding: 10px 0;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.15);
+}
+
+.container {
+    width: 90%;
+    margin: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+/* LOGO */
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: rgb(212, 223, 58);
+    text-decoration: none;
+    font-size: 20px;
+    font-weight: 600;
+}
+
+.logo img {
+    height: 50px;
+    width: 45px;
+    border-radius: 2px;
+}
+
+/* HAMBURGER */
+.hamburger {
+    display: none;
+    cursor: pointer;
+    font-size: 26px;
+    color: #ffffff;
+    position: relative;
+    width: 30px;
+    height: 30px;
+    font-weight: bold;
+}
+
+.hamburger .fa-xmark {
+  display: none;
+  opacity : 0;
+}
+
+/* When open, show cross and hide bars */
+.hamburger.open .fa-bars {
+  display: none;
+  opacity:0;
+}
+.hamburger.open .fa-xmark {
+  display: inline-block;
+  transform: rotate(180deg);
+  color: #ffffff;
+  opacity:1;
+}
+
+/* Hover effect */
+
+
+/* DESKTOP MENU */
+.menu {
+    display: block;
+}
+
+.menu ul {
+    display: flex;
+    list-style: none;
+    gap: 25px;
+}
+
+.menu ul li a {
+    color: white;
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+.menu ul li a:hover {
+    color: #06ca88;
+}
+
+/* MOBILE MENU */
+@media (max-width: 900px) {
+
+    .hamburger {
+        display: block;
+    }
+
+    .menu {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        width: 60%;
+        height: 36%;
+        background:linear-gradient(90deg, #000000, #061004, #1c1500);
+        padding-top: 60px;
+        margin-top: 40px;
+        transition: 0.4s ease;
+        border-radius: 100px 100px 100px 100px;
+        z-index: 999;
+        box-shadow: -3px 0 10px rgba(0,0,0,0.4);
+    }
+
+    .menu.active {
+        left: 2%;
+    }
+
+    .menu ul {
+        flex-direction: column;
+        gap: 5px;
+        padding-left: 35px;
+    }
+
+    .menu ul li {
+        opacity: 0;
+        transform: translateX(20px);
+        transition: 0.3s ease;
+    }
+
+    .menu.active ul li {
+        opacity: 1;
+        transform: translateX(0);
+    }
+
+    .menu ul li a {
+        font-size: 12px;
+        padding: 8px 5px;
+        display: block;
+    }
+}
